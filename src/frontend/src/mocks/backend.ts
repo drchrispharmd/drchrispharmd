@@ -1,0 +1,70 @@
+import type { backendInterface, _ImmutableObjectStorageCreateCertificateResult, _ImmutableObjectStorageRefillResult } from "../backend";
+import {
+  DeliveryChoice,
+  UserRole,
+  Variant_received,
+  Variant_transfer_refill,
+} from "../backend";
+
+export const mockBackend: backendInterface = {
+  assignCallerUserRole: async () => undefined,
+  getCallerSubmissionHistory: async () => [
+    {
+      id: BigInt(1),
+      status: Variant_received.received,
+      requestType: Variant_transfer_refill.refill,
+      submittedAt: BigInt(Date.now() - 86400000),
+      refillData: {
+        patientName: "Margaret Johnson",
+        birthdate: "1952-03-14",
+        address: "42 Elm Street, Carmel, IN 46032",
+        phone: "(317) 555-0142",
+        email: "margaret.j@example.com",
+        deliveryChoice: DeliveryChoice.pickup,
+        prescriptions: ["Lisinopril 10mg", "Metformin 500mg"],
+        documentBlobs: [],
+      },
+    },
+    {
+      id: BigInt(2),
+      status: Variant_received.received,
+      requestType: Variant_transfer_refill.transfer,
+      submittedAt: BigInt(Date.now() - 172800000),
+      transferData: {
+        base: {
+          patientName: "Robert Williams",
+          birthdate: "1948-07-22",
+          address: "88 Oak Lane, Carmel, IN 46033",
+          phone: "(317) 555-0188",
+          email: "robert.w@example.com",
+          deliveryChoice: DeliveryChoice.delivery,
+          prescriptions: ["Atorvastatin 20mg"],
+          documentBlobs: [],
+        },
+        sourcePharmacyName: "CVS Pharmacy",
+        sourcePharmacyLocation: "100 Main St, Indianapolis, IN 46220",
+        sourcePharmacyPhone: "(317) 555-0200",
+      },
+    },
+  ],
+  getCallerUserProfile: async () => ({
+    name: "Margaret Johnson",
+    birthdate: "1952-03-14",
+    address: "42 Elm Street, Carmel, IN 46032",
+    phone: "(317) 555-0142",
+    email: "margaret.j@example.com",
+  }),
+  getCallerUserRole: async () => UserRole.user,
+  getUserProfile: async () => null,
+  isCallerAdmin: async () => false,
+  saveCallerUserProfile: async () => undefined,
+  submitRefillRequest: async () => undefined,
+  submitTransferRequest: async () => undefined,
+  _immutableObjectStorageBlobsAreLive: async (_hashes: Array<Uint8Array>) => [] as Array<boolean>,
+  _immutableObjectStorageBlobsToDelete: async () => [] as Array<Uint8Array>,
+  _immutableObjectStorageConfirmBlobDeletion: async (_blobs: Array<Uint8Array>) => undefined,
+  _immutableObjectStorageCreateCertificate: async (_blobHash: string): Promise<_ImmutableObjectStorageCreateCertificateResult> => ({ method: "", blob_hash: "" }),
+  _immutableObjectStorageRefillCashier: async (_refillInformation: unknown): Promise<_ImmutableObjectStorageRefillResult> => ({}),
+  _immutableObjectStorageUpdateGatewayPrincipals: async () => undefined,
+  _initializeAccessControl: async () => undefined,
+};

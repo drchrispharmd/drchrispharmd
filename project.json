@@ -1,0 +1,21 @@
+{
+  "overview": "A mobile-friendly pharmacy app for Carmel Drug Store that lets patients submit refill and transfer requests, view their history, and see store hours and contact info.",
+  "features": [
+    "Refill and transfer request forms",
+    "Guest access with no login required",
+    "Account creation to save patient details",
+    "Submission history for logged-in patients",
+    "Store hours, pharmacy hours, and delivery info",
+    "Tap-to-call phone number",
+    "Full-screen background image with pinned cards"
+  ],
+  "category": "mobile-app",
+  "tags": [
+    "pharmacy",
+    "healthcare",
+    "mobile",
+    "forms",
+    "patient-services"
+  ],
+  "last_updated": "2026-06-03T07:42:44.129Z"
+}
